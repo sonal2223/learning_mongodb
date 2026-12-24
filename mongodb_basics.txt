@@ -1,0 +1,135 @@
+mongo db-mongo db is no sql database that stores data in json like format called bson(binary json), it is design to handle 
+- large amount of data
+- hign performance appliactoon
+- Flexible data structure
+- scalable system
+
+diffenece 
+sql- store data in table format vr we store data in collections
+- we stores rows and column vr we stores documents and fields
+-sql having fix schema vr mongobd having flexible schema
+-relational database vs NoSQL database
+
+why mongobd is important?
+-flexible schemas
+-high performance- mongobd provide fast read and write operation bec data is stored as document
+-horizhontal schema-when data grows -sql server usually scles vertically
+-mongobd can scale horizhontally using shreding
+-shreding- suppose we have one server it get full then we set up new server parallary and overflow data directly move to the second server
+
+-mongo db is popular NoSQL document oriented database thatr stores datain bson documents in stated of tables and rows.
+-it provides flexible schemas design, highperformance, reflication and shredding support
+making it suitable form modern application.
+
+---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+C:\Users\HP>mongosh
+Current Mongosh Log ID: 6b2cc7b719eac300491f81ec
+Connecting to:          mongodb://127.0.0.1:27017/?directConnection=true&serverSelectionTimeoutMS=2000&appName=mongosh+2.14.4
+Using MongoDB:          9.0.9
+Using Mongosh:          2.14.4
+
+For mongosh info see: https://www.mongodb.com/docs/mongodb-shell/
+
+
+To help improve our products, pseudo-anonymous usage data is collected from interactive and agentic sessions only, and sent to MongoDB periodically (https://www.mongodb.com/legal/privacy-policy).
+You can opt-out by running the disableTelemetry() command.
+
+------
+   The server generated these startup warnings when booting
+   2026-12-24T12:25:08.412+05:30: Access control is not enabled for the database. Read and write access to data and configuration is unrestricted
+------
+
+test> show dbs
+admin   40.00 KiB
+config  60.00 KiB
+local   40.00 KiB
+
+test> use databasename;
+switched to db databasename
+
+databasename> use school
+switched to db school
+
+school> db
+school
+
+school>school> db.createCollection("Students");
+{ ok: 1 }
+
+school> show collections
+Students
+
+school>school> db.Students.renameCollection("students");
+{ ok: 1 }
+
+school>school> db.Students.renameCollection("students");
+{ ok: 1 }
+
+school> db.Students.drop();
+true
+
+school> db.students.drop();
+true
+
+school> db.dropDatabase()
+{ ok: 1, dropped: 'school' }
+
+school> show dbs
+admin   40.00 KiB
+config  96.00 KiB
+local   40.00 KiB
+school>
+
+school> db.Students.insertOne({})
+{
+  acknowledged: true,
+  insertedId: ObjectId('6b2cd05519eac300491f81ed')
+}
+school> db.Students.insertOne({ Name: "Sonal",Age :22, City:"Pune"})
+{
+  acknowledged: true,
+  insertedId: ObjectId('6b2cd2d019eac300491f81ee')
+}
+school>school> db.Students.insertMany([{ name:"sakshi", Age:22, city:"mumbai"},{ name:"shreya", Age:21, city:"palus"},{ name:"patik", Age:22, city:"kolhapur"}])
+{
+  acknowledged: true,
+  insertedIds: {
+    '0': ObjectId('6b2cd3a619eac300491f81ef'),
+    '1': ObjectId('6b2cd3a619eac300491f81f0'),
+    '2': ObjectId('6b2cd3a619eac300491f81f1')
+  }
+}
+school> db.Students.find()
+[
+  { _id: ObjectId('6b2cd05519eac300491f81ed') },
+  {
+    _id: ObjectId('6b2cd2d019eac300491f81ee'),
+    Name: 'Sonal',
+    Age: 22,
+    City: 'Pune'
+  },
+  {
+    _id: ObjectId('6b2cd3a619eac300491f81ef'),
+    name: 'sakshi',
+    Age: 22,
+    city: 'mumbai'
+  },
+  {
+    _id: ObjectId('6b2cd3a619eac300491f81f0'),
+    name: 'shreya',
+    Age: 21,
+    city: 'palus'
+  },
+  {
+    _id: ObjectId('6b2cd3a619eac300491f81f1'),
+    name: 'patik',
+    Age: 22,
+    city: 'kolhapur'
+  }
+]
+
+
+
+
+
+
