@@ -1,0 +1,53 @@
+db.createCollection("Employee", {
+  validator: {
+    $jsonSchema: {
+      bsonType: "object",
+      required: ["EmpId", "Name", "Email", "Age", "Salary", "Department"],
+      properties: {
+        EmpId: {
+          bsonType: "int",
+          description: "EmpId must be an integer and is required"
+        },
+        Name: {
+          bsonType: "string",
+          minLength: 3,
+          maxLength: 50,
+          description: "Name must be a string of 3 to 50 characters and is required"
+        },
+        Age: {
+          bsonType: "int",
+          minimum: 18,
+          maximum: 65,
+          description: "Age must be an integer between 18 and 65 and is required"
+        },
+        Email: {
+          bsonType: "string",
+          pattern: "^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\\.[a-zA-Z]{2,}$",
+          description: "Email must be a valid email address and is required"
+        },
+        Salary: {
+          bsonType: "double",
+          minimum: 100000,
+          maximum: 200000,
+          description: "Salary must be a number between 100000 and 200000 and is required"
+        },
+        Department: {
+          bsonType: "string",
+          enum: ["HR", "Finance", "Sales"],
+          description: "Department must be HR, Finance, or Sales and is required"
+        }
+      }
+    }
+  }
+});
+
+//
+db.Employee.insertOne({
+    EmpId: 102,
+    Name: "Ra",
+    Age: 23,
+    Salary: 150000.0,
+    Email: "rahul@gmail.com",
+    Department: "HR"
+})
+
