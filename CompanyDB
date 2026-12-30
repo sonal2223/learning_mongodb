@@ -51,3 +51,34 @@ db.Employee.insertOne({
     Department: "HR"
 })
 
+db.Students.insertOne({
+  Emp_id:2,
+  Name:"sonal kumbhar",
+  Age:"Twenty Two",
+})
+
+db.runcommands({
+  collMod:"Students",
+  validator:{
+    $jsonSchema:{
+      bsonType:"object",
+      required:["Emp_id", "Name","Age"],
+      properties:{
+        Emp_id:{
+          bsonType:"int",
+          description:"Emp_id mist be an interger and required"
+        },
+         Name: {
+          bsonType: "string",
+          description: "Name must be a string of 3 to 50 characters and is required"
+        },
+        Age: {
+          bsonType: "string",
+          description: "Age must be an string between 18 and 65 and is required"
+        },
+
+      }
+    }
+  }
+})
+
