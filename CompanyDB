@@ -52,33 +52,82 @@ db.Employee.insertOne({
 })
 
 db.Students.insertOne({
-  Emp_id:2,
+  Emp_id:3,
   Name:"sonal kumbhar",
-  Age:"Twenty Two",
+  Age:"Twenty two",
 })
 
-db.runcommands({
-  collMod:"Students",
-  validator:{
-    $jsonSchema:{
-      bsonType:"object",
-      required:["Emp_id", "Name","Age"],
-      properties:{
-        Emp_id:{
-          bsonType:"int",
-          description:"Emp_id mist be an interger and required"
+
+db.runCommand({
+  collMod: "Students",
+  validator: {
+    $jsonSchema: {
+      bsonType: "object",
+      required: ["Emp_id", "Name", "Age"],
+      properties: {
+        Emp_id: {
+          bsonType: "int",
+          description: "Emp_id must be an integer and required"
         },
-         Name: {
+        Name: {
           bsonType: "string",
+          minLength: 3,
+          maxLength: 50,
           description: "Name must be a string of 3 to 50 characters and is required"
         },
         Age: {
-          bsonType: "string",
-          description: "Age must be an string between 18 and 65 and is required"
-        },
-
+          bsonType: "int",
+          minimum: 18,
+          maximum: 65,
+          description: "Age must be an integer between 18 and 65 and is required"
+        }
       }
     }
   }
-})
+});
+
+db.Employee.drop()
+
+
+db.createCollection("Employee")
+
+db.Employee.insertMany([
+  {
+    Name:"sonal kumbhar",
+    Age:28,
+    City:"Pune",
+    Department:"HR",
+    Skills:["Communication", "Reporting"],
+    Created:new Date()
+  },
+  {
+    Name:"sakshi kumbhar",
+    Age:24,
+    City:"mubai",
+    Department:"Development",
+    Skills:["JS", "Java"],
+    Created:new Date()
+  },
+  {
+    Name:"shweta kumbhar",
+    Age:26,
+    City:"pune",
+    Department:"Sales",
+    Skills:["HTML", "CSS"],
+    Created:new Date()
+  },
+])
+
+
+//db.collections.updateOne(Filter, update, Options)
+
+db.Employee.updateMany(
+  {City:"pune"},
+  { $set:{City:"palus"} }
+)
+
+db.Employee.replaceOne(
+  {name:"sonal kumbhar"},
+  {name:"siddhi patil"}
+)
 
