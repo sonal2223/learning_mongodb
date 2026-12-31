@@ -59,6 +59,7 @@ school>school> db.Students.insertMany([{ name:"sakshi", Age:22, city:"mumbai"},{
   }
 }
 school> db.Students.find()
+
 [
   { _id: ObjectId('6b2cd05519eac300491f81ed') },
   {
@@ -86,6 +87,7 @@ school> db.Students.find()
     city: 'kolhapur'
   }
 ]
+
 
 
 
