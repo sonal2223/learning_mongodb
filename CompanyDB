@@ -127,7 +127,69 @@ db.Employee.updateMany(
 )
 
 db.Employee.replaceOne(
-  {name:"sonal kumbhar"},
-  {name:"siddhi patil"}
+  { Name:"sonal kumbhar"},
+  {Name:"siddhi patil"}
 )
+
+db.Employee.updateOne(
+  {Name:"sonal kumbhar"},
+  {$unset:{City:"pune"}}
+)
+
+db.Employee.updateOne(
+  {Name:"sakshi kumbhar"},
+  {$inc:{Age:4}}
+)
+
+db.Employee.updateOne(
+  {Name:"sakshi kumbhar"},
+  {$mul:{Age:2}}
+)
+
+db.Employee.updateMany(
+  { },
+  {$rename:{Age:"person_age"}}
+)
+
+db.Employee.updateOne(
+  {Name:"sakshi kumbhar"},
+  {$max:{person_age:70}}
+)
+
+db.Employee.updateOne(
+  {Name:"sakshi kumbhar"},
+  {$currentDate:{Created:true}}
+)
+
+db.Employee.updateOne(
+  {Name:"sakshi kumbhar"},
+  {$push:{skills:{$each:["CSS","Communication"]}}}
+)
+
+db.Employee.updateOne(
+  {Name:"sakshi kumbhar"},
+  {$pop:{skills:1}}
+)
+
+db.Employee.updateOne(
+  {Name:"sakshi kumbhar"},
+  {$pull:{skills:{$in:["HTML","CSS"]}}}
+)
+
+db.Employee.updateOne(
+  {Name:"samruddhi kumbhar"},
+  {$pull:{skills:{$in:["HTML","CSS"]}}},
+  {upsert:true}
+)
+
+db.Employee.drop()
+
+db.Employees.deleteOne(
+  {Name:"Pranav"}
+)
+
+db.Employees.deleteMany(
+  {City:"Pune"}
+)
+
 
