@@ -56,7 +56,7 @@ db.Students.insertOne({
   Name:"sonal kumbhar",
   Age:"Twenty two",
 })
-
+//------------------------------------------------------------------------------------------------------------------
 
 db.runCommand({
   collMod: "Students",
@@ -88,14 +88,14 @@ db.runCommand({
 
 db.Employee.drop()
 
-
+//-----------------------------------------------------------------------------------------------------------
 db.createCollection("Employee")
 
 db.Employee.insertMany([
   {
     Name:"sonal kumbhar",
     Age:28,
-    City:"Pune",
+    City:"pune",
     Department:"HR",
     Skills:["Communication", "Reporting"],
     Created:new Date()
@@ -121,6 +121,12 @@ db.Employee.insertMany([
 
 //db.collections.updateOne(Filter, update, Options)
 
+db.Employee.updateOne(
+  { Name: "sonal kumbhar" },
+  { $set: { Age: 25 } }
+)
+
+
 db.Employee.updateMany(
   {City:"pune"},
   { $set:{City:"palus"} }
@@ -130,6 +136,7 @@ db.Employee.replaceOne(
   { Name:"sonal kumbhar"},
   {Name:"siddhi patil"}
 )
+//-------------------------------------------------------------------------------------------------------------------
 
 db.Employee.updateOne(
   {Name:"sonal kumbhar"},
@@ -151,6 +158,11 @@ db.Employee.updateMany(
   {$rename:{Age:"person_age"}}
 )
 
+  db.Employee.updateOne(
+  {Name:"sakshi kumbhar"},
+  {$min:{person_age:20}}
+)
+
 db.Employee.updateOne(
   {Name:"sakshi kumbhar"},
   {$max:{person_age:70}}
@@ -162,27 +174,39 @@ db.Employee.updateOne(
 )
 
 db.Employee.updateOne(
-  {Name:"sakshi kumbhar"},
-  {$push:{skills:{$each:["CSS","Communication"]}}}
+  { Name: "sakshi kumbhar" },
+  { $push: { Skills: "React" } }
 )
 
 db.Employee.updateOne(
   {Name:"sakshi kumbhar"},
-  {$pop:{skills:1}}
+  {$push:{Skills:{$each:["CSS","Communication"]}}}
 )
 
 db.Employee.updateOne(
   {Name:"sakshi kumbhar"},
-  {$pull:{skills:{$in:["HTML","CSS"]}}}
+  {$pop:{Skills:1}}
+)
+
+db.Employee.updateOne(
+  { Name: "sakshi kumbhar" },
+  { $pull: { Skills: "Java" } }
+)
+
+db.Employee.updateOne(
+  {Name:"sakshi kumbhar"},
+  {$pull:{Skills:{$in:["JS","CSS"]}}}
 )
 
 db.Employee.updateOne(
   {Name:"samruddhi kumbhar"},
-  {$pull:{skills:{$in:["HTML","CSS"]}}},
+  {$pull:{Skills:{$in:["JS","CSS"]}}},
   {upsert:true}
 )
 
-db.Employee.drop()
+db.Employees.drop()
+
+db.Employees.find()
 
 db.Employees.deleteOne(
   {Name:"Pranav"}
@@ -191,5 +215,7 @@ db.Employees.deleteOne(
 db.Employees.deleteMany(
   {City:"Pune"}
 )
+//---------------------------------------------------------------------------------------------------------
+
 
 
